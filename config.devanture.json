@@ -1,0 +1,38 @@
+{
+  "name": "devanture-morocco-mines",
+  "output": "morocco_mines_data.xlsx",
+  "delay_ms": 1000,
+  "workers": 1,
+
+  "start_urls": ["https://devanture.net/stats.php?cat=6"],
+
+  "levels": [
+    {
+      "name": "Region",
+      "link_selector": "table tr td:nth-child(5) a",
+      "label_closest": "tr",
+      "label_selector": "td:nth-child(2)"
+    },
+    {
+      "name": "Mine_Link_Text",
+      "link_selector": "a[href*='details.php?id=']",
+      "link_text_regex": "(?i)mine|gisement|carri",
+      "next_page_selector": "a[rel='next']"
+    }
+  ],
+
+  "fields": [
+    { "name": "Mine_Name",    "selector": "h1" },
+    { "name": "Address",      "label": "Adresse", "remove": ["\\(Google Maps\\)"] },
+    { "name": "Phone",        "label": "Téléphone" },
+    { "name": "Email",        "label": "Email" },
+    { "name": "Superficie",   "label": "Superficie Totale", "dedupe_tail": true },
+    { "name": "Date_Opening", "label": "Date d'ouverture" },
+    { "name": "Description",  "label_block": "Description",
+      "stop_at": ["Localisation sur la carte", "Articles associés"] }
+  ],
+
+  "label_stop_markers": ["📞", "✉", "📐", "📅", "📍", "📰", "Détails Techniques", "Informations de Contact"],
+  "auto_fields": false,
+  "keep_full_text": false
+}
